@@ -61,7 +61,12 @@
             installPhase = ''
               runHook preInstall
 
-              install -Dm755 degenview $out/bin/degenview
+              install -Dm755 degenview "$out/bin/degenview"
+              install -Dm644 degenview.desktop "$out/share/applications/degenview.desktop"
+              substituteInPlace "$out/share/applications/degenview.desktop" \
+                --replace-fail 'Exec=degenview' "Exec=$out/bin/degenview"
+              install -Dm644 degenview.png "$out/share/pixmaps/degenview.png"
+              install -Dm644 -t "$out/share/licenses/degenview" licenses/*
 
               wrapProgram $out/bin/degenview \
                 --prefix LD_LIBRARY_PATH : "${
